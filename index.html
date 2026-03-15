@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Innovation at FBSPL - Interactive Workshop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- Reveal.js CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/blood.min.css" id="theme">
+
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --fbspl-red: #ff4d4d;
+      --fbspl-blue: #70a1ff;
+      --fbspl-gold: #eccc68;
+      --bg-card: rgba(255,255,255,0.07);
+    }
+    .reveal .slide-background {
+      background-image: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+    h1, h2, h3 { text-transform: none !important; color: white !important; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+    .highlight { color: var(--fbspl-gold); font-weight: bold; }
+    .accent { color: var(--fbspl-red); }
+    
+    .card {
+      background: var(--bg-card);
+      border-radius: 15px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      text-align: left;
+      font-size: 0.65em;
+    }
+    
+    .game-zone {
+      background: #000;
+      border: 2px solid var(--fbspl-blue);
+      border-radius: 15px;
+      padding: 25px;
+      margin-top: 15px;
+      box-shadow: 0 0 30px rgba(112, 161, 255, 0.2);
+    }
+    
+    .choice-btn {
+      background: #222; color: white; border: 2px solid #444; padding: 10px 20px; margin: 5px; border-radius: 8px; cursor: pointer; font-size: 0.55em; transition: all 0.2s;
+    }
+    .choice-btn:hover { background: var(--fbspl-blue); color: black; border-color: white; transform: translateY(-3px); }
+    .choice-btn.correct { background: #2ed573 !important; color: black; }
+    .choice-btn.wrong { background: #ff4757 !important; color: white; }
+
+    .input-field {
+      width: 90%; padding: 12px; font-size: 0.7em; background: #111; color: white; border: 1px solid var(--fbspl-blue); border-radius: 10px; margin-bottom: 10px;
+    }
+
+    .token-block {
+      display: inline-block; padding: 4px 8px; margin: 2px; border-radius: 4px; font-family: monospace; font-size: 0.8em; border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .udaipur-hook {
+      position: absolute; bottom: -100px; right: 0; font-size: 0.4em; color: rgba(255,255,255,0.3); font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      
+      <!-- Slide 1: Title -->
+      <section>
+        <i class="fa-solid fa-gem fa-spin" style="font-size: 2.5em; color: var(--fbspl-red); margin-bottom: 20px;"></i>
+        <h1 style="font-size: 1.6em;">The AI Innovation Workshop</h1>
+        <h3>Mastering Generative Workflows at <span class="accent">FBSPL</span></h3>
+        <p style="color: #ccc; font-size: 0.5em; margin-top: 40px;">Fusion Business Solutions (P) Limited</p>
+        <div class="udaipur-hook">Innovating from the City of Lakes 🏰</div>
+      </section>
+
+      <!-- Slide 2: What is Generative AI? -->
+      <section>
+        <h2>What is Generative AI?</h2>
+        <div style="display: flex; gap: 20px; font-size: 0.7em; margin-top: 30px;">
+          <div class="card" style="flex: 1;">
+            <h4 style="color: #aaa;"><i class="fa-solid fa-magnifying-glass"></i> Traditional AI</h4>
+            <p>Searches for existing data. "Find me the best route to Fatehsagar."</p>
+          </div>
+          <div class="card" style="flex: 1; border-color: var(--fbspl-blue);">
+            <h4 class="highlight"><i class="fa-solid fa-wand-sparkles"></i> Generative AI</h4>
+            <p>Creates <strong>new</strong> data from scratch. "Write a poem about Fatehsagar in the style of Shakespeare."</p>
+          </div>
+        </div>
+        <p style="font-size: 0.5em; margin-top: 30px;">It doesn't "know" facts—it predicts language.</p>
+      </section>
+
+      <!-- Slide 3: Game - Next Word Prediction -->
+      <section>
+        <h2>Game: Be the Neural Network</h2>
+        <p style="font-size: 0.6em;">AI predicts the next word based on probability. Can you?</p>
+        
+        <div class="game-zone">
+          <div style="font-size: 1.1em; margin-bottom: 20px;" id="sentence-box">
+            "Fusion Business Solutions provides world-class ______"
+          </div>
+          <div id="prediction-options">
+            <button class="choice-btn" onclick="checkPredict(this, 'BPM')">BPM Services</button>
+            <button class="choice-btn" onclick="checkPredict(this, 'Pizza')">Pizza Delivery</button>
+            <button class="choice-btn" onclick="checkPredict(this, 'Weather')">Weather Reports</button>
+          </div>
+          <p id="predict-feedback" style="margin-top: 15px; font-size: 0.5em; min-height: 1.2em;"></p>
+        </div>
+      </section>
+
+      <!-- Slide 4: Interactive Tokenizer -->
+      <section>
+        <h2>Interactive: Token Visualizer</h2>
+        <p style="font-size: 0.6em;">AI doesn't read words—it reads "Tokens" (3-4 character chunks).</p>
+        
+        <div class="game-zone">
+          <input type="text" id="token-input" class="input-field" value="FBSPL Innovation Lab in Udaipur">
+          <br>
+          <button class="choice-btn" onclick="runTokenizer()">Chop into AI Tokens</button>
+          <div id="token-output" style="margin-top: 15px; min-height: 40px;"></div>
+        </div>
+        <p style="font-size: 0.45em; color: #888; margin-top: 10px;">Notice how words like "Innovation" are broken down. This is how LLMs process data!</p>
+      </section>
+
+      <!-- Slide 5: The Hallucination Hunt -->
+      <section>
+        <h2>Puzzle: Spot the Hallucination</h2>
+        <p style="font-size: 0.6em;">AI prioritizes <strong>fluency</strong> over <strong>accuracy</strong>. Find the lie:</p>
+        
+        <div class="card" style="font-size: 0.55em; margin-bottom: 20px;">
+          <p>"Fusion Business Solutions (FBSPL) is a BPM leader in Udaipur. <strong>It was founded in 1985</strong> and is currently led by Founder &amp; MD <strong>Madhukar Dubey</strong>. They specialize in Insurance and Accounting."</p>
+        </div>
+        
+        <div style="display: flex; justify-content: center; gap: 10px;">
+          <button class="choice-btn" onclick="hunt(this, true)">Founded in 1985</button>
+          <button class="choice-btn" onclick="hunt(this, false)">Madhukar Dubey</button>
+          <button class="choice-btn" onclick="hunt(this, false)">BPM Leader</button>
+        </div>
+        <p id="hunt-feedback" style="font-size: 0.5em; margin-top: 15px;"></p>
+      </section>
+
+      <!-- Slide 6: Multimodal AI (Visual & Audio) -->
+      <section>
+        <h2>Beyond Text: Multimodal AI</h2>
+        <p style="font-size: 0.6em;">AI can now "see" pixels and "hear" waveforms.</p>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 25px;">
+          <div class="card" style="text-align: center;">
+            <i class="fa-solid fa-image" style="color: var(--fbspl-gold); font-size: 1.5em; margin-bottom: 10px;"></i>
+            <h4>Images</h4>
+            <p style="font-size: 0.7em;">Diffusion: Turning static noise into art.</p>
+          </div>
+          <div class="card" style="text-align: center;">
+            <i class="fa-solid fa-microphone" style="color: var(--fbspl-blue); font-size: 1.5em; margin-bottom: 10px;"></i>
+            <h4>Audio</h4>
+            <p style="font-size: 0.7em;">Cloning voices for personalized training.</p>
+          </div>
+          <div class="card" style="text-align: center;">
+            <i class="fa-solid fa-eye" style="color: var(--fbspl-red); font-size: 1.5em; margin-bottom: 10px;"></i>
+            <h4>Vision</h4>
+            <p style="font-size: 0.7em;">AI "reading" a screenshot of an invoice.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: NotebookLM: Your AI Partner -->
+      <section>
+        <h2>NotebookLM: The FBSPL Super-Tool</h2>
+        <div style="display: flex; gap: 20px; align-items: center; margin-top: 20px;">
+          <div style="flex: 1.5; text-align: left; font-size: 0.55em;">
+            <p class="highlight">Why use it for your daily BPM tasks?</p>
+            <ul>
+              <li><strong>Zero Hallucinations:</strong> It only answers from YOUR uploaded files.</li>
+              <li><strong>Audio Summaries:</strong> Turn a 20-page SOP into a 5-minute podcast.</li>
+              <li><strong>Policy Audit:</strong> Ask "Is Hired Auto covered?" across 100 PDFs.</li>
+            </ul>
+          </div>
+          <div style="flex: 1;">
+            <div class="game-zone" style="border-color: var(--fbspl-gold);">
+              <i class="fa-solid fa-book-open-reader" style="font-size: 3em; color: var(--fbspl-gold);"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: Interactive Exercise: The "FBSPL Innovation Lab" -->
+      <section>
+        <i class="fa-solid fa-users-gear icon-top" style="font-size: 2.5em; color: var(--fbspl-gold); margin-bottom: 20px; display: block;"></i>
+        <h2 style="font-size: 1.2em;">The <span class="accent">FBSPL</span> Innovation Lab</h2>
+        <h4 style="color: var(--fbspl-blue); font-size: 0.8em;">Group Challenge: Problem ➔ Solution ➔ Story</h4>
+        
+        <div class="card" style="font-size: 0.55em; border-top: 4px solid var(--fbspl-gold);">
+          <p><strong>1. Form Groups:</strong> 4 People per team.</p>
+          <p><strong>2. Brainstorm (5 Mins):</strong> Identify 1 major "Daily Headache" at FBSPL (e.g., slow data entry, complex email threads).</p>
+          <p><strong>3. AI Generation (10 Mins):</strong> Use **NotebookLM** or **ChatGPT** to:
+            <ul style="margin-left: 30px;">
+              <li>Draft a <strong>Solution Strategy</strong>.</li>
+              <li>Create a <strong>Storytelling Script</strong> (e.g., a "day in the life" video script showing the before/after).</li>
+            </ul>
+          </p>
+          <p><strong>4. Pitch (2 Mins):</strong> Share your AI-generated solution with the room!</p>
+        </div>
+      </section>
+
+      <!-- Slide 9: Prompt Puzzle: The Perfect C.R.E.D.O. -->
+      <section>
+        <h2>Puzzle: Build the Perfect Prompt</h2>
+        <p style="font-size: 0.6em;">Drag the blocks (mentally) to fix this "Lazy" prompt:</p>
+        <div class="card" style="border-left: 4px solid var(--fbspl-red); margin-bottom: 15px;">
+          <p><em>"Summarize this email."</em></p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.45em;">
+          <div class="card"><strong>Role:</strong> "Act as a Claims Adjuster"</div>
+          <div class="card"><strong>Context:</strong> "Reviewing a flood claim from Q3"</div>
+          <div class="card"><strong>Constraint:</strong> "No more than 3 bullet points"</div>
+          <div class="card"><strong>Output:</strong> "Format as a Markdown Table"</div>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.5em; color: var(--fbspl-blue);">Combining these creates a prompt that delivers 99% accuracy.</p>
+      </section>
+
+      <!-- Slide 10: Closing -->
+      <section>
+        <i class="fa-solid fa-rocket" style="font-size: 3em; color: var(--fbspl-red); margin-bottom: 20px;"></i>
+        <h2>Lead the Change from Udaipur</h2>
+        <div class="card" style="text-align: center; border-color: var(--fbspl-gold);">
+          <p>Generative AI is not here to replace us.</p>
+          <p class="highlight">It is here to make us 10x more capable.</p>
+        </div>
+        <p style="margin-top: 40px; font-size: 0.8em; color: var(--fbspl-blue);">Go forth and build! 🦞</p>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Reveal.js JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true, transition: 'slide', backgroundTransition: 'fade'
+    });
+
+    // Prediction Game
+    function checkPredict(btn, val) {
+      const feedback = document.getElementById('predict-feedback');
+      if (val === 'BPM') {
+        btn.classList.add('correct');
+        feedback.innerHTML = "✅ <strong>Correct!</strong> Based on context, AI predicts 'BPM' as the most likely next word.";
+        feedback.style.color = "#2ed573";
+      } else {
+        btn.classList.add('wrong');
+        feedback.innerHTML = "❌ Unlikely. AI uses probabilities, and 'Pizza' has a very low score here!";
+        feedback.style.color = "#ff4757";
+      }
+    }
+
+    // Tokenizer
+    function runTokenizer() {
+      const input = document.getElementById('token-input').value;
+      const output = document.getElementById('token-output');
+      output.innerHTML = '';
+      let i = 0;
+      const colors = ['rgba(112, 161, 255, 0.3)', 'rgba(255, 77, 77, 0.3)', 'rgba(236, 204, 104, 0.3)', 'rgba(46, 213, 115, 0.3)'];
+      
+      while (i < input.length) {
+        let chunkSize = Math.floor(Math.random() * 3) + 2; 
+        if (input[i] === ' ') chunkSize = 1;
+        else if (input.indexOf(' ', i) !== -1 && input.indexOf(' ', i) < i + chunkSize) chunkSize = input.indexOf(' ', i) - i;
+
+        let chunk = input.substring(i, i + chunkSize);
+        const span = document.createElement('span');
+        span.className = 'token-block';
+        span.style.background = colors[Math.floor(Math.random() * colors.length)];
+        span.innerText = chunk === ' ' ? '␣' : chunk;
+        output.appendChild(span);
+        i += chunkSize;
+      }
+    }
+
+    // Hallucination Hunt
+    function hunt(btn, isHallucination) {
+      const feedback = document.getElementById('hunt-feedback');
+      if (isHallucination) {
+        btn.classList.add('correct');
+        feedback.innerHTML = "✅ <strong>BINGO!</strong> FBSPL was founded in 2006, not 1985. The AI generated a very confident but incorrect date!";
+        feedback.style.color = "#2ed573";
+      } else {
+        feedback.innerHTML = "❌ That part is actually true. Try the other one!";
+        feedback.style.color = "#ff4757";
+      }
+    }
+  </script>
+</body>
+</html>
