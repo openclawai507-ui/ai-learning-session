@@ -1,298 +1,1487 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
-  <title>AI Innovation at FBSPL - Interactive Workshop</title>
+  <title>AI Innovation Workshop - The Agentic Era</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-  <!-- Reveal.js CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/blood.min.css" id="theme">
+  <!-- Google Fonts for Material Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Roboto:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
 
   <!-- Font Awesome for Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
+    /* Material UI Fundamentals & CSS Variables */
     :root {
-      --fbspl-red: #ff4d4d;
-      --fbspl-blue: #70a1ff;
-      --fbspl-gold: #eccc68;
-      --bg-card: rgba(255,255,255,0.07);
-    }
-    .reveal .slide-background {
-      background-image: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
-    }
-    h1, h2, h3 { text-transform: none !important; color: white !important; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
-    .highlight { color: var(--fbspl-gold); font-weight: bold; }
-    .accent { color: var(--fbspl-red); }
-    
-    .card {
-      background: var(--bg-card);
-      border-radius: 15px;
-      padding: 20px;
-      border: 1px solid rgba(255,255,255,0.1);
-      backdrop-filter: blur(10px);
-      text-align: left;
-      font-size: 0.65em;
-    }
-    
-    .game-zone {
-      background: #000;
-      border: 2px solid var(--fbspl-blue);
-      border-radius: 15px;
-      padding: 25px;
-      margin-top: 15px;
-      box-shadow: 0 0 30px rgba(112, 161, 255, 0.2);
-    }
-    
-    .choice-btn {
-      background: #222; color: white; border: 2px solid #444; padding: 10px 20px; margin: 5px; border-radius: 8px; cursor: pointer; font-size: 0.55em; transition: all 0.2s;
-    }
-    .choice-btn:hover { background: var(--fbspl-blue); color: black; border-color: white; transform: translateY(-3px); }
-    .choice-btn.correct { background: #2ed573 !important; color: black; }
-    .choice-btn.wrong { background: #ff4757 !important; color: white; }
+      --primary: #4f46e5;
+      /* Indigo */
+      --secondary: #ec4899;
+      /* Pink */
+      --accent: #10b981;
+      /* Emerald */
+      --warning: #f59e0b;
+      /* Amber */
 
-    .input-field {
-      width: 90%; padding: 12px; font-size: 0.7em; background: #111; color: white; border: 1px solid var(--fbspl-blue); border-radius: 10px; margin-bottom: 10px;
+      --bg-dark: #0f172a;
+      /* Slate 900 */
+      --bg-surface: #1e293b;
+      /* Slate 800 */
+      --bg-surface-light: rgba(30, 41, 59, 0.7);
+
+      --text-main: #f8fafc;
+      /* Slate 50 */
+      --text-muted: #94a3b8;
+      /* Slate 400 */
+
+      --elevation-1: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+      --elevation-2: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+      --elevation-3: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+
+      --transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     }
 
-    .token-block {
-      display: inline-block; padding: 4px 8px; margin: 2px; border-radius: 4px; font-family: monospace; font-size: 0.8em; border: 1px solid rgba(255,255,255,0.2);
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    .udaipur-hook {
-      position: absolute; bottom: -100px; right: 0; font-size: 0.4em; color: rgba(255,255,255,0.3); font-style: italic;
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.6;
     }
-  </style>
-</head>
-<body>
-  <div class="reveal">
-    <div class="slides">
-      
-      <!-- Slide 1: Title -->
-      <section>
-        <i class="fa-solid fa-gem fa-spin" style="font-size: 2.5em; color: var(--fbspl-red); margin-bottom: 20px;"></i>
-        <h1 style="font-size: 1.6em;">The AI Innovation Workshop</h1>
-        <h3>Mastering Generative Workflows at <span class="accent">FBSPL</span></h3>
-        <p style="color: #ccc; font-size: 0.5em; margin-top: 40px;">Fusion Business Solutions (P) Limited</p>
-        <div class="udaipur-hook">Innovating from the City of Lakes 🏰</div>
-      </section>
 
-      <!-- Slide 2: What is Generative AI? -->
-      <section>
-        <h2>What is Generative AI?</h2>
-        <div style="display: flex; gap: 20px; font-size: 0.7em; margin-top: 30px;">
-          <div class="card" style="flex: 1;">
-            <h4 style="color: #aaa;"><i class="fa-solid fa-magnifying-glass"></i> Traditional AI</h4>
-            <p>Searches for existing data. "Find me the best route to Fatehsagar."</p>
-          </div>
-          <div class="card" style="flex: 1; border-color: var(--fbspl-blue);">
-            <h4 class="highlight"><i class="fa-solid fa-wand-sparkles"></i> Generative AI</h4>
-            <p>Creates <strong>new</strong> data from scratch. "Write a poem about Fatehsagar in the style of Shakespeare."</p>
-          </div>
-        </div>
-        <p style="font-size: 0.5em; margin-top: 30px;">It doesn't "know" facts—it predicts language.</p>
-      </section>
+    h1,
+    h2,
+    h3,
+    h4,
+    .brand {
+      font-family: 'Outfit', sans-serif;
+    }
 
-      <!-- Slide 3: Game - Next Word Prediction -->
-      <section>
-        <h2>Game: Be the Neural Network</h2>
-        <p style="font-size: 0.6em;">AI predicts the next word based on probability. Can you?</p>
-        
-        <div class="game-zone">
-          <div style="font-size: 1.1em; margin-bottom: 20px;" id="sentence-box">
-            "Fusion Business Solutions provides world-class ______"
-          </div>
-          <div id="prediction-options">
-            <button class="choice-btn" onclick="checkPredict(this, 'BPM')">BPM Services</button>
-            <button class="choice-btn" onclick="checkPredict(this, 'Pizza')">Pizza Delivery</button>
-            <button class="choice-btn" onclick="checkPredict(this, 'Weather')">Weather Reports</button>
-          </div>
-          <p id="predict-feedback" style="margin-top: 15px; font-size: 0.5em; min-height: 1.2em;"></p>
-        </div>
-      </section>
+    /* Basic Layout Utilities */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
 
-      <!-- Slide 4: Interactive Tokenizer -->
-      <section>
-        <h2>Interactive: Token Visualizer</h2>
-        <p style="font-size: 0.6em;">AI doesn't read words—it reads "Tokens" (3-4 character chunks).</p>
-        
-        <div class="game-zone">
-          <input type="text" id="token-input" class="input-field" value="FBSPL Innovation Lab in Udaipur">
-          <br>
-          <button class="choice-btn" onclick="runTokenizer()">Chop into AI Tokens</button>
-          <div id="token-output" style="margin-top: 15px; min-height: 40px;"></div>
-        </div>
-        <p style="font-size: 0.45em; color: #888; margin-top: 10px;">Notice how words like "Innovation" are broken down. This is how LLMs process data!</p>
-      </section>
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(135deg, var(--text-main), var(--text-muted));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-      <!-- Slide 5: The Hallucination Hunt -->
-      <section>
-        <h2>Puzzle: Spot the Hallucination</h2>
-        <p style="font-size: 0.6em;">AI prioritizes <strong>fluency</strong> over <strong>accuracy</strong>. Find the lie:</p>
-        
-        <div class="card" style="font-size: 0.55em; margin-bottom: 20px;">
-          <p>"Fusion Business Solutions (FBSPL) is a BPM leader in Udaipur. <strong>It was founded in 1985</strong> and is currently led by Founder &amp; MD <strong>Madhukar Dubey</strong>. They specialize in Insurance and Accounting."</p>
-        </div>
-        
-        <div style="display: flex; justify-content: center; gap: 10px;">
-          <button class="choice-btn" onclick="hunt(this, true)">Founded in 1985</button>
-          <button class="choice-btn" onclick="hunt(this, false)">Madhukar Dubey</button>
-          <button class="choice-btn" onclick="hunt(this, false)">BPM Leader</button>
-        </div>
-        <p id="hunt-feedback" style="font-size: 0.5em; margin-top: 15px;"></p>
-      </section>
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      margin-top: -2rem;
+      margin-bottom: 4rem;
+    }
 
-      <!-- Slide 6: Multimodal AI (Visual & Audio) -->
-      <section>
-        <h2>Beyond Text: Multimodal AI</h2>
-        <p style="font-size: 0.6em;">AI can now "see" pixels and "hear" waveforms.</p>
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 25px;">
-          <div class="card" style="text-align: center;">
-            <i class="fa-solid fa-image" style="color: var(--fbspl-gold); font-size: 1.5em; margin-bottom: 10px;"></i>
-            <h4>Images</h4>
-            <p style="font-size: 0.7em;">Diffusion: Turning static noise into art.</p>
-          </div>
-          <div class="card" style="text-align: center;">
-            <i class="fa-solid fa-microphone" style="color: var(--fbspl-blue); font-size: 1.5em; margin-bottom: 10px;"></i>
-            <h4>Audio</h4>
-            <p style="font-size: 0.7em;">Cloning voices for personalized training.</p>
-          </div>
-          <div class="card" style="text-align: center;">
-            <i class="fa-solid fa-eye" style="color: var(--fbspl-red); font-size: 1.5em; margin-bottom: 10px;"></i>
-            <h4>Vision</h4>
-            <p style="font-size: 0.7em;">AI "reading" a screenshot of an invoice.</p>
-          </div>
-        </div>
-      </section>
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2rem;
+    }
 
-      <!-- Slide 7: NotebookLM: Your AI Partner -->
-      <section>
-        <h2>NotebookLM: The FBSPL Super-Tool</h2>
-        <div style="display: flex; gap: 20px; align-items: center; margin-top: 20px;">
-          <div style="flex: 1.5; text-align: left; font-size: 0.55em;">
-            <p class="highlight">Why use it for your daily BPM tasks?</p>
-            <ul>
-              <li><strong>Zero Hallucinations:</strong> It only answers from YOUR uploaded files.</li>
-              <li><strong>Audio Summaries:</strong> Turn a 20-page SOP into a 5-minute podcast.</li>
-              <li><strong>Policy Audit:</strong> Ask "Is Hired Auto covered?" across 100 PDFs.</li>
-            </ul>
-          </div>
-          <div style="flex: 1;">
-            <div class="game-zone" style="border-color: var(--fbspl-gold);">
-              <i class="fa-solid fa-book-open-reader" style="font-size: 3em; color: var(--fbspl-gold);"></i>
-            </div>
-          </div>
-        </div>
-      </section>
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
 
-      <!-- Slide 8: Interactive Exercise: The "FBSPL Innovation Lab" -->
-      <section>
-        <i class="fa-solid fa-users-gear icon-top" style="font-size: 2.5em; color: var(--fbspl-gold); margin-bottom: 20px; display: block;"></i>
-        <h2 style="font-size: 1.2em;">The <span class="accent">FBSPL</span> Innovation Lab</h2>
-        <h4 style="color: var(--fbspl-blue); font-size: 0.8em;">Group Challenge: Problem ➔ Solution ➔ Story</h4>
-        
-        <div class="card" style="font-size: 0.55em; border-top: 4px solid var(--fbspl-gold);">
-          <p><strong>1. Form Groups:</strong> 4 People per team.</p>
-          <p><strong>2. Brainstorm (5 Mins):</strong> Identify 1 major "Daily Headache" at FBSPL (e.g., slow data entry, complex email threads).</p>
-          <p><strong>3. AI Generation (10 Mins):</strong> Use **NotebookLM** or **ChatGPT** to:
-            <ul style="margin-left: 30px;">
-              <li>Draft a <strong>Solution Strategy</strong>.</li>
-              <li>Create a <strong>Storytelling Script</strong> (e.g., a "day in the life" video script showing the before/after).</li>
-            </ul>
-          </p>
-          <p><strong>4. Pitch (2 Mins):</strong> Share your AI-generated solution with the room!</p>
-        </div>
-      </section>
+    /* Material Cards */
+    .mat-card {
+      background: var(--bg-surface);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--elevation-1);
+      transition: var(--transition-standard);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
 
-      <!-- Slide 9: Prompt Puzzle: The Perfect C.R.E.D.O. -->
-      <section>
-        <h2>Puzzle: Build the Perfect Prompt</h2>
-        <p style="font-size: 0.6em;">Drag the blocks (mentally) to fix this "Lazy" prompt:</p>
-        <div class="card" style="border-left: 4px solid var(--fbspl-red); margin-bottom: 15px;">
-          <p><em>"Summarize this email."</em></p>
-        </div>
-        
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.45em;">
-          <div class="card"><strong>Role:</strong> "Act as a Claims Adjuster"</div>
-          <div class="card"><strong>Context:</strong> "Reviewing a flood claim from Q3"</div>
-          <div class="card"><strong>Constraint:</strong> "No more than 3 bullet points"</div>
-          <div class="card"><strong>Output:</strong> "Format as a Markdown Table"</div>
-        </div>
-        <p style="margin-top: 20px; font-size: 0.5em; color: var(--fbspl-blue);">Combining these creates a prompt that delivers 99% accuracy.</p>
-      </section>
+    .mat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--elevation-3);
+    }
 
-      <!-- Slide 10: Closing -->
-      <section>
-        <i class="fa-solid fa-rocket" style="font-size: 3em; color: var(--fbspl-red); margin-bottom: 20px;"></i>
-        <h2>Lead the Change from Udaipur</h2>
-        <div class="card" style="text-align: center; border-color: var(--fbspl-gold);">
-          <p>Generative AI is not here to replace us.</p>
-          <p class="highlight">It is here to make us 10x more capable.</p>
-        </div>
-        <p style="margin-top: 40px; font-size: 0.8em; color: var(--fbspl-blue);">Go forth and build! 🦞</p>
-      </section>
+    .mat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      opacity: 0;
+      transition: var(--transition-standard);
+    }
 
-    </div>
-  </div>
+    .mat-card:hover::before {
+      opacity: 1;
+    }
 
-  <!-- Reveal.js JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
-  <script>
-    Reveal.initialize({
-      hash: true, transition: 'slide', backgroundTransition: 'fade'
-    });
+    /* Material Buttons */
+    .mat-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: var(--elevation-1);
+      transition: var(--transition-standard);
+      position: relative;
+      overflow: hidden;
+      font-family: 'Outfit', sans-serif;
+    }
 
-    // Prediction Game
-    function checkPredict(btn, val) {
-      const feedback = document.getElementById('predict-feedback');
-      if (val === 'BPM') {
-        btn.classList.add('correct');
-        feedback.innerHTML = "✅ <strong>Correct!</strong> Based on context, AI predicts 'BPM' as the most likely next word.";
-        feedback.style.color = "#2ed573";
-      } else {
-        btn.classList.add('wrong');
-        feedback.innerHTML = "❌ Unlikely. AI uses probabilities, and 'Pizza' has a very low score here!";
-        feedback.style.color = "#ff4757";
+    .mat-btn:hover {
+      background: #4338ca;
+      box-shadow: var(--elevation-2);
+      transform: translateY(-2px);
+    }
+
+    .mat-btn:active {
+      transform: translateY(0);
+    }
+
+    .mat-btn.secondary {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--text-main);
+    }
+
+    .mat-btn.secondary:hover {
+      background: rgba(79, 70, 229, 0.1);
+    }
+
+    .mat-btn.accent {
+      background: var(--accent);
+    }
+
+    .mat-btn.accent:hover {
+      background: #059669;
+    }
+
+    /* Ripple Effect for Buttons */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple-anim 600ms linear;
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    @keyframes ripple-anim {
+      to {
+        transform: scale(4);
+        opacity: 0;
       }
     }
 
-    // Tokenizer
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+      padding: 2rem;
+    }
+
+    .hero-orb {
+      width: 300px;
+      height: 300px;
+      background: conic-gradient(from 0deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.4;
+      position: absolute;
+      z-index: 0;
+      animation: spin 10s linear infinite;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(to right, #fff, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: slideUp 1s ease-out;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      animation: slideUp 1s ease-out 0.2s backwards;
+    }
+
+    /* Floating Action Button (FAB) Down indicator */
+    .fab-down {
+      position: absolute;
+      bottom: 2rem;
+      width: 56px;
+      height: 56px;
+      background: var(--bg-surface);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.5rem;
+      box-shadow: var(--elevation-2);
+      cursor: pointer;
+      animation: bounce 2s infinite, fadeIn 1s 1s backwards;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: var(--transition-standard);
+    }
+
+    .fab-down:hover {
+      color: var(--secondary);
+      transform: scale(1.1);
+    }
+
+    /* Section Animations */
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      will-change: opacity, visibility;
+    }
+
+    .fade-in-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Game Container Zones */
+    .game-zone {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+    }
+
+    .sandbox-input {
+      width: 100%;
+      background: var(--bg-dark);
+      border: 1px solid var(--primary);
+      color: white;
+      padding: 1rem;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      font-family: monospace;
+      margin-bottom: 1rem;
+      transition: var(--transition-standard);
+    }
+
+    .sandbox-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.3);
+      border-color: #6366f1;
+    }
+
+    /* Game 1: Tokenizer */
+    .token-chip {
+      display: inline-block;
+      padding: 0.3rem 0.6rem;
+      margin: 0.2rem;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 1rem;
+      color: white;
+      animation: popIn 0.3s var(--transition-bounce) backwards;
+    }
+
+    /* Game 3: Hallucination Hunt */
+    .hunt-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .hunt-word {
+      cursor: pointer;
+      padding: 0 4px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .hunt-word:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .hunt-word.flagged {
+      background: rgba(236, 72, 153, 0.3);
+      border-bottom: 2px solid var(--secondary);
+    }
+
+    .hunt-word.correct {
+      background: rgba(16, 185, 129, 0.3);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    /* Game 4: Drag and Drop Sorter */
+    .drag-container {
+      display: flex;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .drop-zone {
+      flex: 1;
+      min-height: 250px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 2px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: var(--transition-standard);
+    }
+
+    .drop-zone.drag-over {
+      border-color: var(--primary);
+      background: rgba(79, 70, 229, 0.1);
+    }
+
+    .drop-zone h3 {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+
+    .drag-item {
+      background: var(--bg-surface-light);
+      padding: 1rem;
+      border-radius: 8px;
+      cursor: grab;
+      border-left: 4px solid var(--text-muted);
+      user-select: none;
+      box-shadow: var(--elevation-1);
+      font-size: 0.9rem;
+    }
+
+    .drag-item:active {
+      cursor: grabbing;
+      opacity: 0.8;
+    }
+
+    /* Game 5: Build-an-Agent */
+    .agent-builder {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .tool-rack {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .tool-chip {
+      background: #334155;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: var(--transition-bounce);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .tool-chip:hover {
+      transform: scale(1.05);
+      border-color: var(--primary);
+    }
+
+    .tool-chip.equipped {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .agent-brain {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--primary);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px solid var(--primary);
+      animation: radar 2s infinite linear;
+      opacity: 0;
+    }
+
+    /* Multimodal Spectrum */
+    .media-card {
+      background: var(--bg-surface-light);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition-bounce);
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .media-card:hover {
+      transform: translateY(-10px);
+      background: var(--bg-surface);
+      border-color: var(--primary);
+      box-shadow: var(--elevation-3);
+    }
+
+    .media-card i {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Pipeline Graphic */
+    .pipeline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 2rem 0;
+      position: relative;
+    }
+
+    .pipeline::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 0;
+    }
+
+    .pipeline-step {
+      background: var(--bg-dark);
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      width: 100px;
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 1;
+      position: relative;
+      box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+    }
+
+    .pipeline-step i {
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+
+    .pipeline-step span {
+      position: absolute;
+      bottom: -30px;
+      font-weight: bold;
+      color: var(--text-main);
+      white-space: nowrap;
+      font-size: 0.9rem;
+    }
+
+    /* Advanced Predictor UI */
+    .predict-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .predict-row {
+      display: flex;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition-standard);
+      border-left: 4px solid transparent;
+    }
+
+    .predict-row:hover {
+      background: rgba(79, 70, 229, 0.2);
+    }
+
+    .predict-row:nth-child(1) {
+      border-left-color: var(--accent);
+    }
+
+    .predict-row:nth-child(2) {
+      border-left-color: var(--primary);
+    }
+
+    .predict-row:nth-child(3) {
+      border-left-color: var(--warning);
+    }
+
+    .predict-row .prob-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      width: 100%;
+      margin-top: 4px;
+      border-radius: 2px;
+    }
+
+    .predict-row .prob-fill {
+      height: 100%;
+      border-radius: 2px;
+    }
+
+    .sentence-builder {
+      font-size: 1.5rem;
+      font-family: monospace;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 8px;
+      margin-bottom: 2rem;
+      min-height: 80px;
+      border: 1px dashed var(--accent);
+    }
+
+    /* NotebookLM Simulator */
+    .notebook-sim {
+      display: flex;
+      gap: 1.5rem;
+      height: 400px;
+      margin-top: 2rem;
+    }
+
+    @media(max-width: 768px) {
+      .notebook-sim {
+        flex-direction: column;
+        height: auto;
+      }
+    }
+
+    .nb-doc {
+      flex: 1;
+      background: #f8fafc;
+      color: #334155;
+      padding: 1.5rem;
+      border-radius: 12px;
+      overflow-y: auto;
+      font-family: serif;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .nb-doc h4 {
+      font-family: sans-serif;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 0.5rem;
+    }
+
+    .nb-highlight {
+      background: transparent;
+      transition: background 0.5s ease;
+      border-radius: 4px;
+    }
+
+    .nb-highlight.active {
+      background: rgba(250, 204, 21, 0.5);
+      /* Yellow highlight */
+    }
+
+    .nb-chat {
+      flex: 1;
+      background: var(--bg-dark);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nb-messages {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .nb-bubble {
+      padding: 1rem;
+      border-radius: 12px;
+      max-width: 90%;
+      font-size: 0.95rem;
+    }
+
+    .nb-user {
+      background: var(--primary);
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+
+    .nb-ai {
+      background: rgba(255, 255, 255, 0.1);
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+
+    .nb-citation {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: bold;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      text-align: center;
+      line-height: 16px;
+      margin-left: 4px;
+      cursor: pointer;
+    }
+
+    .nb-input-area {
+      padding: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* Audio Waveform */
+    .waveform {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 40px;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .waveform.playing {
+      opacity: 1;
+    }
+
+    .wave-bar {
+      width: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+      animation: wave 1s infinite ease-in-out;
+    }
+
+    .wave-bar:nth-child(2) {
+      animation-delay: 0.1s;
+      background: var(--secondary);
+    }
+
+    .wave-bar:nth-child(3) {
+      animation-delay: 0.2s;
+      background: var(--accent);
+    }
+
+    .wave-bar:nth-child(4) {
+      animation-delay: 0.3s;
+      background: var(--warning);
+    }
+
+    .wave-bar:nth-child(5) {
+      animation-delay: 0.4s;
+      background: var(--primary);
+    }
+
+    @keyframes wave {
+
+      0%,
+      100% {
+        height: 10px;
+      }
+
+      50% {
+        height: 35px;
+      }
+    }
+
+    /* Keyframes */
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes bounce {
+
+      0%,
+      20%,
+      50%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-15px);
+      }
+
+      60% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes radar {
+      0% {
+        transform: scale(0.5);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(2);
+        opacity: 0;
+      }
+    }
+
+    /* Utilities */
+    .text-primary {
+      color: var(--primary);
+    }
+
+    .text-secondary {
+      color: var(--secondary);
+    }
+
+    .text-accent {
+      color: var(--accent);
+    }
+
+    .text-warning {
+      color: var(--warning);
+    }
+
+    .badge {
+      background: rgba(79, 70, 229, 0.2);
+      color: #a5b4fc;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .feedback {
+      margin-top: 1rem;
+      min-height: 1.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Hero Section -->
+  <header class="hero" id="home">
+    <div class="hero-orb"></div>
+    <div class="hero-content">
+      <div class="badge" style="margin-bottom: 1rem; display: inline-block;">AI Innovation Workshop</div>
+      <h1 class="hero-title">Mastering Generative & Agentic AI</h1>
+      <p class="hero-subtitle">Move beyond basic prompting. Explore how Modern AI learns, thinks, and acts autonomously
+        through interactive simulations.</p>
+      <a href="#fundamentals" class="mat-btn ripple-btn" style="text-decoration: none;">
+        <i class="fa-solid fa-play"></i> Start Interactive Session
+      </a>
+    </div>
+    <a href="#fundamentals" class="fab-down"><i class="fa-solid fa-chevron-down"></i></a>
+  </header>
+
+  <!-- Module 1: Fundamentals (Generative vs Discriminative) -->
+  <section id="fundamentals" class="container">
+    <h2 class="section-title fade-in-section">Decoding the AI Brain</h2>
+    <p class="subtitle fade-in-section">Understanding what makes Generation different.</p>
+
+    <div class="grid-2 fade-in-section">
+      <div class="mat-card">
+        <div class="badge" style="background: rgba(245, 158, 11, 0.2); color: var(--warning);">Traditional AI</div>
+        <h3 style="margin: 1rem 0;"><i class="fa-solid fa-magnifying-glass text-warning"></i> Discriminative AI</h3>
+        <p><strong>Goal:</strong> Classify or predict based on existing labels.</p>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">It answers "What is this?" (e.g., Is
+          this email spam? Is this image a cat?)</p>
+      </div>
+
+      <div class="mat-card" style="border-top: 4px solid var(--secondary);">
+        <div class="badge" style="background: rgba(236, 72, 153, 0.2); color: var(--secondary);">Modern AI</div>
+        <h3 style="margin: 1rem 0;"><i class="fa-solid fa-wand-magic-sparkles text-secondary"></i> Generative AI</h3>
+        <p><strong>Goal:</strong> Learn patterns from massive datasets to create <strong>new, original</strong> content.
+        </p>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">It answers "Create this for me."
+          (e.g., Write a poem, generate an image).</p>
+      </div>
+    </div>
+
+    <!-- Game 1: Tokenizer -->
+    <div class="mat-card fade-in-section" style="margin-top: 3rem;">
+      <h3><i class="fa-solid fa-scissors text-primary"></i> Interactive 1: The Tokenizer</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">LLMs don't read words; they read
+        "tokens" (chunks of characters). Type a sentence and see how AI chops it up.</p>
+
+      <div class="game-zone">
+        <input type="text" id="token-input" class="sandbox-input" value="Generative AI is transforming how we work."
+          autocomplete="off">
+        <button class="mat-btn ripple-btn" onclick="runTokenizer()">Chop into Tokens</button>
+        <div id="token-output" style="margin-top: 1.5rem; min-height: 50px; display: flex; flex-wrap: wrap;"></div>
+      </div>
+    </div>
+
+    <!-- Game 2: Neural Predictor -->
+    <div class="mat-card fade-in-section" style="margin-top: 2rem;">
+      <h3><i class="fa-solid fa-chart-line text-accent"></i> Interactive 2: The Neural Predictor</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Generative AI is just advanced
+        autocomplete. It predicts the *most statistically probable* next word. Act as the AI.</p>
+
+      <div class="game-zone">
+        <h4 style="font-size: 1.3rem; margin-bottom: 1rem; font-family: monospace;">"The cat sat on the ____"</h4>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <button class="mat-btn ripple-btn secondary" onclick="predictWord(this, 'mat', 98)">mat (98%)</button>
+          <button class="mat-btn ripple-btn secondary" onclick="predictWord(this, 'laptop', 12)">laptop (12%)</button>
+          <button class="mat-btn ripple-btn secondary" onclick="predictWord(this, 'moon', 0.1)">moon (0.1%)</button>
+        </div>
+        <div id="predict-feedback" class="feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 1.5: Multimodal & Deep Dive -->
+  <section class="container" style="background: rgba(15, 23, 42, 0.4); border-top: 1px solid rgba(255,255,255,0.05);">
+    <h2 class="section-title fade-in-section">The Multimodal Spectrum</h2>
+    <p class="subtitle fade-in-section">Modern Generative AI has moved far beyond just text.</p>
+
+    <div class="grid-3 fade-in-section" style="margin-bottom: 4rem;">
+      <div class="media-card">
+        <i class="fa-solid fa-code" style="color: #3b82f6;"></i>
+        <h4>Software Code</h4>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Generating fully functional Python,
+          React, and HTML directly from wireframes.</p>
+      </div>
+      <div class="media-card">
+        <i class="fa-solid fa-image" style="color: #ec4899;"></i>
+        <h4>High-Res Imagery</h4>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Diffusion models (Imagen,
+          Midjourney) synthesizing photorealistic art from noise.</p>
+      </div>
+      <div class="media-card">
+        <i class="fa-solid fa-video" style="color: #10b981;"></i>
+        <h4>Coherent Video</h4>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Systems like Sora predicting
+          physics and lighting across thousands of frames.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title fade-in-section">How Generating Actually Works</h2>
+    <p class="subtitle fade-in-section">Inside the Neural Network Pipeline</p>
+
+    <!-- Pipeline Visual -->
+    <div class="mat-card fade-in-section" style="margin-bottom: 3rem;">
+      <div class="pipeline">
+        <div class="pipeline-step"><i class="fa-solid fa-server"></i><span>1. Huge Data</span></div>
+        <div class="pipeline-step"><i class="fa-solid fa-scissors"></i><span>2. Tokenizing</span></div>
+        <div class="pipeline-step"><i class="fa-solid fa-network-wired"></i><span>3. Context Scoring</span></div>
+        <div class="pipeline-step"><i class="fa-solid fa-dice"></i><span>4. Prediction</span></div>
+      </div>
+      <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: 3rem;">AI learns the
+        statistical relationship between billions of tokens, mapping meaning in mathematical space.</p>
+    </div>
+
+    <!-- Advanced Predictor Game -->
+    <div class="mat-card fade-in-section">
+      <h3><i class="fa-solid fa-arrow-trend-up text-accent"></i> Interactive 3: Step-by-Step Prediction</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Tokens are ranked by probability
+        based on all previous context. Click the top choices to build the sentence!</p>
+
+      <div class="game-zone">
+        <div class="sentence-builder" id="sentence-builder">It is important to</div>
+
+        <div style="text-align: center;">
+          <h4 style="color: var(--text-muted); margin-bottom: 0.5rem;">AI's Top Predicted Tokens (Click to append):</h4>
+          <div class="predict-list" id="predict-list">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 2: Hallucinations and RAG -->
+  <section class="container" style="background: rgba(30, 41, 59, 0.4); border-radius: 24px;">
+    <h2 class="section-title fade-in-section" style="margin-top: 2rem;">Hallucinations & RAG</h2>
+    <p class="subtitle fade-in-section">Why AI lies, and how to fix it.</p>
+
+    <!-- Game 3: Hallucination Hunt -->
+    <div class="mat-card fade-in-section">
+      <h3><i class="fa-solid fa-ghost text-secondary"></i> Interactive 3: Spot the Hallucination</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">AI prioritizes fluency over factual
+        accuracy. Click on the factual error in this generated text about the Titanic.</p>
+
+      <div class="game-zone">
+        <p class="hunt-text" id="hunt-container">
+          <!-- Text generated by JS to wrap words -->
+        </p>
+        <div id="hunt-feedback" class="feedback"></div>
+      </div>
+    </div>
+
+    <!-- RAG Explanation -->
+    <div class="grid-2 fade-in-section" style="margin-top: 2rem;">
+      <div class="mat-card" style="border-left: 4px solid var(--accent);">
+        <h3><i class="fa-solid fa-database text-accent"></i> The Solution: RAG</h3>
+        <p style="margin-top: 1rem;"><strong>Retrieval-Augmented Generation</strong> stops hallucinations by forcing the
+          AI to strictly read a provided database *before* it generates an answer.</p>
+        <ol style="margin-left: 1.5rem; margin-top: 1rem; color: var(--text-muted); font-size: 0.9rem;">
+          <li>User asks a question.</li>
+          <li>System <strong>Retrieves</strong> facts from a database.</li>
+          <li>System <strong>Augments</strong> the prompt with those facts.</li>
+          <li>AI <strong>Generates</strong> a safe, factual response.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- NotebookLM Deep Dive & Simulator -->
+    <div class="mat-card fade-in-section" style="margin-top: 3rem; border-color: #4285F4;">
+      <div class="badge" style="background: rgba(66, 133, 244, 0.2); color: #4285F4;">Google Innovation</div>
+      <h3 style="margin-top: 1rem;"><img src="notebook-logo.svg" alt="NotebookLM Icon"
+          style="width: 24px; vertical-align: middle; margin-right: 8px;"> Google NotebookLM</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">NotebookLM is the ultimate applied
+        RAG solution. It acts strictly as an expert on <strong>only the documents you upload</strong>. It does not
+        hallucinate facts from the open web.</p>
+
+      <!-- Interactive 4: NotebookLM Simulator -->
+      <h4 style="margin-top: 2rem; color: var(--primary);"><i class="fa-solid fa-laptop-file"></i> Interactive 5: The
+        RAG Engine in Action</h4>
+      <p style="font-size: 0.8rem; color: var(--text-muted);">Click the prompt to see how NotebookLM finds the answer in
+        your document and generates a cited response.</p>
+
+      <div class="notebook-sim">
+        <!-- Document Pane -->
+        <div class="nb-doc">
+          <h4>HR Employee Handbook ✨</h4>
+          <p>Welcome to Fusion Business Solutions! Here are our core policies.</p>
+          <br>
+          <p><strong>1. Remote Work</strong></p>
+          <p>Employees are permitted to work remotely up to two days a week, provided it is approved by their direct
+            supervisor minimum 24 hours in advance.</p>
+          <br>
+          <p><strong>2. Annual Leave Policy</strong></p>
+          <p id="target-sentence" class="nb-highlight">All full-time team members accrue 20 vacation days annually.
+            Unused days roll over strictly up to a maximum of 10 days into the next calendar year.</p>
+          <br>
+          <p><strong>3. Expense Reimbursement</strong></p>
+          <p>Travel expenses must be submitted via the internal portal within 30 days of the travel date.</p>
+        </div>
+
+        <!-- Chat Pane -->
+        <div class="nb-chat">
+          <div class="nb-messages" id="nb-messages">
+            <div class="nb-bubble nb-ai">
+              <strong>NotebookLM</strong><br>
+              Hi! I'm grounded in your HR Employee Handbook. What would you like to know?
+            </div>
+            <!-- Messages added via JS -->
+          </div>
+
+          <div class="nb-input-area">
+            <button class="mat-btn ripple-btn" style="flex: 1;" onclick="simulateRAG()">Ask: "How many vacation days
+              roll over?"</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audio Overview Simulator -->
+      <div
+        style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center;">
+        <h4 style="margin-bottom: 1rem;"> viral Feature: Audio Overviews</h4>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">With one click, NotebookLM turns
+          your complex uploaded PDFs into an engaging, 2-host podcast discussion.</p>
+        <button class="mat-btn secondary ripple-btn" onclick="playAudioWave()"><i class="fa-solid fa-headphones"></i>
+          Generate Audio Podcast</button>
+
+        <div class="waveform" id="audio-wave">
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 3: The Agentic Era -->
+  <section class="container">
+    <h2 class="section-title fade-in-section">The Agentic Revolution</h2>
+    <p class="subtitle fade-in-section">Moving from passive chatbots to active digital workers.</p>
+
+    <!-- Compare Cards -->
+    <div class="grid-2 fade-in-section">
+      <div class="mat-card">
+        <h3 style="color: var(--secondary);"><i class="fa-solid fa-message"></i> Generative AI (Chatbot)</h3>
+        <ul style="margin-top: 1rem; margin-left: 1.5rem; color: var(--text-muted);">
+          <li><strong>Reactive:</strong> Waits for your prompt.</li>
+          <li><strong>Text-in, Text-out:</strong> Only returns words/code.</li>
+          <li><strong>No Environment Access:</strong> Cannot "do" things outside the chat window.</li>
+        </ul>
+      </div>
+
+      <div class="mat-card" style="border-top: 4px solid var(--primary); box-shadow: 0 0 20px rgba(79, 70, 229, 0.2);">
+        <h3 style="color: var(--primary);"><i class="fa-solid fa-robot"></i> Agentic AI (Agents)</h3>
+        <ul style="margin-top: 1rem; margin-left: 1.5rem; color: var(--text-main);">
+          <li><strong>Proactive:</strong> Understands a complex goal and plans steps.</li>
+          <li><strong>Acts on Environment:</strong> Can use APIs, browse the web, and execute code.</li>
+          <li><strong>Looping Logic:</strong> Think ➔ Act ➔ Observe ➔ Repeat until goal is met.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Game 4: Drag and Drop Sorter -->
+    <div class="mat-card fade-in-section" style="margin-top: 3rem;">
+      <h3><i class="fa-solid fa-code-branch text-warning"></i> Interactive 4: Gen AI vs Agent Pattern</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Drag the user requests to the type of
+        AI required to fulfill them.</p>
+
+      <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;" id="draggable-items">
+        <div class="drag-item" draggable="true" data-type="gen">"Write a polite email declining an offer."</div>
+        <div class="drag-item" draggable="true" data-type="agent">"Read my unread emails, identify the urgent ones, and
+          reply asking for a meeting."</div>
+        <div class="drag-item" draggable="true" data-type="gen">"Summarize this 50-page PDF."</div>
+        <div class="drag-item" draggable="true" data-type="agent">"Research competitors on Google, put results in a CSV,
+          and slack it to my boss."</div>
+      </div>
+
+      <div class="drag-container">
+        <div class="drop-zone" id="gen-zone" data-accept="gen">
+          <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Generative Tasks</h3>
+        </div>
+        <div class="drop-zone" id="agent-zone" data-accept="agent">
+          <h3><i class="fa-solid fa-robot text-primary"></i> Agentic Tasks</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game 5: Build-an-Agent Flow -->
+    <div class="mat-card fade-in-section" style="margin-top: 2rem;">
+      <h3><i class="fa-solid fa-microchip text-accent"></i> Interactive 5: Tool Use Simulation</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Give the LLM "Brain" tools so it can
+        execute the goal: <strong style="color:white;">"Add the current weather in Paris to my Calendar for
+          tomorrow."</strong></p>
+
+      <div class="agent-builder">
+        <div class="tool-rack">
+          <div class="tool-chip ripple-btn" onclick="equipTool(this, 'weather')"><i class="fa-solid fa-cloud-sun"></i>
+            Weather API</div>
+          <div class="tool-chip ripple-btn" onclick="equipTool(this, 'calc')"><i class="fa-solid fa-calculator"></i>
+            Calculator</div>
+          <div class="tool-chip ripple-btn" onclick="equipTool(this, 'calendar')"><i
+              class="fa-solid fa-calendar-days"></i> Calendar API</div>
+          <div class="tool-chip ripple-btn" onclick="equipTool(this, 'paint')"><i class="fa-solid fa-palette"></i> Image
+            Gen</div>
+        </div>
+
+        <div class="agent-brain" id="agent-brain">
+          <i class="fa-solid fa-brain"
+            style="font-size: 4rem; color: var(--text-muted); margin-bottom: 1rem; z-index: 10;"></i>
+          <p style="z-index: 10; color: #a5b4fc;" id="agent-status">Awaiting Tools...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ripple JS and Logic -->
+  <script>
+    // --- UI Interactions ---
+
+    // Ripple Effect
+    document.querySelectorAll('.ripple-btn').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        let ripple = document.createElement('span');
+        ripple.classList.add('ripple');
+        this.appendChild(ripple);
+        let rect = btn.getBoundingClientRect();
+        let x = e.clientX - rect.left;
+        let y = e.clientY - rect.top;
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        setTimeout(() => { ripple.remove(); }, 600);
+      });
+    });
+
+    // Intersection Observer for Scroll Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in-section').forEach((el) => {
+      observer.observe(el);
+    });
+
+    // --- Game Logic ---
+
+    // Game 1: Tokenizer
     function runTokenizer() {
       const input = document.getElementById('token-input').value;
       const output = document.getElementById('token-output');
       output.innerHTML = '';
-      let i = 0;
-      const colors = ['rgba(112, 161, 255, 0.3)', 'rgba(255, 77, 77, 0.3)', 'rgba(236, 204, 104, 0.3)', 'rgba(46, 213, 115, 0.3)'];
-      
-      while (i < input.length) {
-        let chunkSize = Math.floor(Math.random() * 3) + 2; 
-        if (input[i] === ' ') chunkSize = 1;
-        else if (input.indexOf(' ', i) !== -1 && input.indexOf(' ', i) < i + chunkSize) chunkSize = input.indexOf(' ', i) - i;
+      if (!input) return;
 
-        let chunk = input.substring(i, i + chunkSize);
-        const span = document.createElement('span');
-        span.className = 'token-block';
+      const colors = ['#ec4899', '#8b5cf6', '#3b82f6', '#10b981', '#f59e0b'];
+      let idx = 0;
+
+      const interval = setInterval(() => {
+        if (idx >= input.length) {
+          clearInterval(interval);
+          return;
+        }
+
+        // Random chunk 2-4 chars
+        let len = Math.floor(Math.random() * 3) + 2;
+        let chunk = input.substring(idx, idx + len);
+
+        let span = document.createElement('span');
+        span.className = 'token-chip';
         span.style.background = colors[Math.floor(Math.random() * colors.length)];
-        span.innerText = chunk === ' ' ? '␣' : chunk;
+        span.innerText = chunk;
+
         output.appendChild(span);
-        i += chunkSize;
+        idx += len;
+      }, 100);
+    }
+
+    // Game 2: Predictor
+    function predictWord(btn, word, prob) {
+      const feedback = document.getElementById('predict-feedback');
+      document.querySelectorAll('#predict-feedback').forEach(e => e.innerText = '');
+
+      if (prob > 50) {
+        feedback.innerHTML = `<span style="color: var(--accent);"><i class="fa-solid fa-check"></i> High Probability (${prob}%). Correct! Language models favor statistical norms.</span>`;
+      } else {
+        feedback.innerHTML = `<span style="color: var(--secondary);"><i class="fa-solid fa-xmark"></i> Low Probability (${prob}%). A standard LLM (low temperature) wouldn't pick this.</span>`;
       }
     }
 
-    // Hallucination Hunt
-    function hunt(btn, isHallucination) {
-      const feedback = document.getElementById('hunt-feedback');
-      if (isHallucination) {
-        btn.classList.add('correct');
-        feedback.innerHTML = "✅ <strong>BINGO!</strong> FBSPL was founded in 2006, not 1985. The AI generated a very confident but incorrect date!";
-        feedback.style.color = "#2ed573";
+    // Game 3: Sentence Builder (Advanced Predictor)
+    const sentencePath = [
+      {
+        words: [{ w: "remember", p: 82.5 }, { w: "generate", p: 12.1 }, { w: "sleep", p: 0.2 }],
+        target: "remember"
+      },
+      {
+        words: [{ w: "that", p: 94.2 }, { w: "the", p: 4.1 }, { w: "about", p: 1.0 }],
+        target: "that"
+      },
+      {
+        words: [{ w: "AI", p: 68.3 }, { w: "models", p: 20.4 }, { w: "pizza", p: 0.01 }],
+        target: "AI"
+      },
+      {
+        words: [{ w: "predicts", p: 89.1 }, { w: "knows", p: 5.2 }, { w: "feels", p: 0.05 }],
+        target: "predicts"
+      },
+      {
+        words: [{ w: "probabilities.", p: 98.9 }, { w: "futures.", p: 0.5 }, { w: "weather.", p: 0.2 }],
+        target: "probabilities."
+      }
+    ];
+    let currentStep = 0;
+
+    function renderPredictorStep() {
+      const list = document.getElementById('predict-list');
+      if (!list) return; // In case the DOM element isn't there yet
+
+      list.innerHTML = '';
+
+      if (currentStep >= sentencePath.length) {
+        list.innerHTML = `<div style="color: var(--accent); padding: 1rem; font-weight: bold;"><i class="fa-solid fa-champagne-glasses"></i> Sentence Complete! Generation stopped.</div>`;
+        return;
+      }
+
+      const options = sentencePath[currentStep].words;
+      options.forEach((opt, index) => {
+        const row = document.createElement('div');
+        row.className = 'predict-row';
+        row.onclick = () => {
+          document.getElementById('sentence-builder').innerText += ' ' + opt.w;
+          currentStep++;
+          renderPredictorStep();
+        };
+
+        let color = index === 0 ? 'var(--accent)' : (index === 1 ? 'var(--primary)' : 'var(--warning)');
+
+        row.innerHTML = `
+          <div style="flex: 1; text-align: left;">
+            <strong style="color: ${color}">${opt.w}</strong>
+            <div class="prob-bar"><div class="prob-fill" style="width: ${opt.p}%; background: ${color}"></div></div>
+          </div>
+          <div style="width: 50px; text-align: right; color: var(--text-muted); font-family: monospace;">${opt.p}%</div>
+        `;
+        list.appendChild(row);
+      });
+    }
+    // Initialize Game 3
+    if (document.getElementById('predict-list')) renderPredictorStep();
+
+    // Game 4: Hallucination Hunt (renamed from Game 3 historically)
+    const textData = "The Titanic was a famous ocean liner that tragically sank during its maiden voyage on April 15, 1912, after hitting an iceberg. The ship was captained by Edward Smith and famously carried over 2,000 passengers. Remarkably, the ship's advanced radar system failed to detect the iceberg in time.";
+    const lieWord = "radar"; // Radar wasn't invented/used then
+
+    const huntContainer = document.getElementById('hunt-container');
+    textData.split(' ').forEach(word => {
+      let span = document.createElement('span');
+      span.className = 'hunt-word';
+      span.innerText = word + ' ';
+      span.onclick = function () {
+        const cleanWord = word.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+        if (cleanWord === lieWord) {
+          this.classList.add('correct');
+          document.getElementById('hunt-feedback').innerHTML = `<span style="color: var(--accent);"><i class="fa-solid fa-check"></i> Spot on! Radar was not invented until the 1930s. The AI confidently hallucinated a modern technology into a historical event.</span>`;
+        } else {
+          this.classList.add('flagged');
+          document.getElementById('hunt-feedback').innerHTML = `<span style="color: var(--warning);">That fact is actually true. Keep looking!</span>`;
+          setTimeout(() => this.classList.remove('flagged'), 1000);
+        }
+      };
+      huntContainer.appendChild(span);
+    });
+
+    // Game 5: NotebookLM Simulator
+    function simulateRAG() {
+      const msgArea = document.getElementById('nb-messages');
+      const targetDoc = document.getElementById('target-sentence');
+
+      if (targetDoc.classList.contains('active')) return; // Prevent spam
+
+      // Step 1: User asks
+      msgArea.innerHTML += `
+        <div class="nb-bubble nb-user">
+          How many vacation days roll over?
+        </div>
+      `;
+      msgArea.scrollTop = msgArea.scrollHeight;
+
+      // Step 2: Highlight Search (Simulated Retrieval)
+      setTimeout(() => {
+        targetDoc.classList.add('active');
+        const typingId = 'typing-' + Date.now();
+        msgArea.innerHTML += `
+          <div class="nb-bubble nb-ai" id="${typingId}" style="color: var(--warning); padding: 0.5rem; text-align: center;">
+            <i class="fa-solid fa-spinner fa-spin"></i> Retrieving Context...
+          </div>
+        `;
+        msgArea.scrollTop = msgArea.scrollHeight;
+
+        // Step 3: AI Answers with Citation
+        setTimeout(() => {
+          document.getElementById(typingId).remove();
+          msgArea.innerHTML += `
+            <div class="nb-bubble nb-ai">
+              <strong>NotebookLM</strong><br>
+              According to the handbook, unused vacation days strictly roll over up to a maximum of 10 days into the next calendar year. <span class="nb-citation" title="Source: Annual Leave Policy">1</span>
+            </div>
+          `;
+          msgArea.scrollTop = msgArea.scrollHeight;
+        }, 1500);
+
+      }, 800);
+    }
+
+    function playAudioWave() {
+      const wave = document.getElementById('audio-wave');
+      wave.classList.add('playing');
+      setTimeout(() => wave.classList.remove('playing'), 5000); // Plays for 5 seconds
+    }
+
+    // Game 6: Drag and Drop
+    const items = document.querySelectorAll('.drag-item');
+    const zones = document.querySelectorAll('.drop-zone');
+
+    items.forEach(item => {
+      item.addEventListener('dragstart', (e) => {
+        e.dataTransfer.setData('text/plain', e.target.getAttribute('data-type'));
+        e.target.classList.add('dragging');
+      });
+      item.addEventListener('dragend', (e) => {
+        e.target.classList.remove('dragging');
+      });
+    });
+
+    zones.forEach(zone => {
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('drag-over');
+      });
+      zone.addEventListener('dragleave', () => {
+        zone.classList.remove('drag-over');
+      });
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('drag-over');
+        const draggingItem = document.querySelector('.dragging');
+        const itemType = e.dataTransfer.getData('text/plain');
+        const zoneAccepts = zone.getAttribute('data-accept');
+
+        if (itemType === zoneAccepts) {
+          zone.appendChild(draggingItem);
+          draggingItem.style.background = 'rgba(16, 185, 129, 0.2)';
+          draggingItem.style.borderLeftColor = 'var(--accent)';
+          draggingItem.draggable = false;
+          draggingItem.style.cursor = 'default';
+        } else {
+          // Bounce animation for wrong drop
+          draggingItem.style.transform = 'translateX(10px)';
+          setTimeout(() => draggingItem.style.transform = 'translateX(-10px)', 100);
+          setTimeout(() => draggingItem.style.transform = 'translateX(0)', 200);
+        }
+      });
+    });
+
+    // Game 5: Agent Builder
+    let equippedTools = new Set();
+    function equipTool(el, toolName) {
+      if (equippedTools.has(toolName)) {
+        equippedTools.delete(toolName);
+        el.classList.remove('equipped');
       } else {
-        feedback.innerHTML = "❌ That part is actually true. Try the other one!";
-        feedback.style.color = "#ff4757";
+        equippedTools.add(toolName);
+        el.classList.add('equipped');
+      }
+      checkAgentState();
+    }
+
+    function checkAgentState() {
+      const brain = document.getElementById('agent-brain');
+      const status = document.getElementById('agent-status');
+
+      const needs = ['weather', 'calendar'];
+      const hasWrong = equippedTools.has('calc') || equippedTools.has('paint');
+      const hasAllNeeded = needs.every(need => equippedTools.has(need));
+
+      // Remove existing pulse rings
+      document.querySelectorAll('.pulse-ring').forEach(e => e.remove());
+
+      if (hasAllNeeded && !hasWrong) {
+        status.innerHTML = "<strong><i class='fa-solid fa-check'></i> Agent Autonomous Engine Online!</strong><br>Goal can be executed.";
+        status.style.color = "var(--accent)";
+        brain.querySelector('.fa-brain').style.color = "var(--primary)";
+
+        let pulse = document.createElement('div');
+        pulse.className = 'pulse-ring';
+        brain.appendChild(pulse);
+      } else if (hasWrong) {
+        status.innerHTML = "Irrelevant tools equipped. Agent is confused.";
+        status.style.color = "var(--warning)";
+        brain.querySelector('.fa-brain').style.color = "var(--warning)";
+      } else if (equippedTools.size > 0) {
+        status.innerHTML = "Thinking... Missing required tools to complete goal.";
+        status.style.color = "var(--text-main)";
+        brain.querySelector('.fa-brain').style.color = "var(--text-muted)";
+      } else {
+        status.innerHTML = "Awaiting Tools...";
+        status.style.color = "#a5b4fc";
+        brain.querySelector('.fa-brain').style.color = "var(--text-muted)";
       }
     }
   </script>
 </body>
+
 </html>
