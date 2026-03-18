@@ -967,6 +967,260 @@
       </div>
     </div>
 
+    <style>
+      .ecosystem-card {
+        position: relative;
+        padding: 2.5rem 2rem;
+        border-radius: 20px;
+        background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .ecosystem-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+        border-color: rgba(255, 255, 255, 0.15);
+      }
+      .ecosystem-card .bg-glow {
+        position: absolute;
+        top: -60px;
+        right: -60px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        filter: blur(45px);
+        opacity: 0.15;
+        transition: all 0.5s ease;
+        z-index: 0;
+      }
+      .ecosystem-card:hover .bg-glow {
+        top: -40px;
+        right: -40px;
+        opacity: 0.5;
+        transform: scale(1.4);
+      }
+      .ecosystem-card .content {
+        position: relative;
+        z-index: 1;
+      }
+      .ecosystem-card .icon-wrapper {
+        width: 65px;
+        height: 65px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 20px -5px rgba(0,0,0,0.4);
+        transition: all 0.4s ease;
+      }
+      .ecosystem-card:hover .icon-wrapper {
+        transform: scale(1.1) rotate(5deg);
+      }
+      
+      .eco-chatgpt .bg-glow { background: #10a37f; }
+      .eco-chatgpt .icon-wrapper { background: linear-gradient(135deg, #10a37f, #0d8a6b); color: white; border: 1px solid #10a37f;}
+      
+      .eco-claude .bg-glow { background: #d97757; }
+      .eco-claude .icon-wrapper { background: linear-gradient(135deg, #d97757, #bd5a3a); color: white; border: 1px solid #d97757;}
+      
+      .eco-gemini .bg-glow { background: #4285f4; }
+      .eco-gemini .icon-wrapper { background: linear-gradient(135deg, #4285f4, #ea4335, #fbbc05, #34a853); color: white; border: 1px solid rgba(255,255,255,0.2); }
+      
+      .eco-grok .bg-glow { background: #ffffff; }
+      .eco-grok .icon-wrapper { background: linear-gradient(135deg, #333, #000); color: white; border: 1px solid #666; }
+      
+      .spec-card {
+        background: rgba(30, 41, 59, 0.4);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 2.2rem 1.8rem;
+        transition: all 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+      .spec-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent);
+        transform: skewX(-20deg);
+        transition: all 0.7s ease;
+      }
+      .spec-card:hover::before {
+        left: 200%;
+      }
+      .spec-card:hover {
+        background: rgba(30, 41, 59, 0.8);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px -10px rgba(0,0,0,0.5);
+      }
+      .spec-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1.2rem;
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: inline-block;
+      }
+      .spec-card:hover .spec-icon {
+        transform: scale(1.2) rotate(-5deg);
+      }
+      .tag-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: auto;
+        padding-top: 1.5rem;
+      }
+      .tech-tag {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--text-muted);
+        transition: all 0.3s ease;
+      }
+      .spec-card:hover .tech-tag {
+        border-color: rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--text-main);
+      }
+      .tag-primary { border-left: 2px solid var(--primary); }
+      .tag-secondary { border-left: 2px solid var(--secondary); }
+      .tag-accent { border-left: 2px solid var(--accent); }
+      .tag-warning { border-left: 2px solid var(--warning); }
+    </style>
+
+    <h2 class="section-title fade-in-section" style="margin-top: 2rem;">Major AI Ecosystems</h2>
+    <p class="subtitle fade-in-section">Leading platforms driving generative AI forward.</p>
+    
+    <div class="grid-2 fade-in-section" style="margin-bottom: 4rem;">
+      <div class="ecosystem-card eco-chatgpt">
+        <div class="bg-glow"></div>
+        <div class="content">
+          <div class="icon-wrapper"><i class="fa-solid fa-robot"></i></div>
+          <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem; font-weight: 800;">ChatGPT</h3>
+          <p style="color: var(--text-muted); line-height: 1.6;">The versatile pioneer of conversational AI. Described as the ultimate tool for writing, coding, image generation, and general Q&A.</p>
+        </div>
+      </div>
+      
+      <div class="ecosystem-card eco-claude">
+        <div class="bg-glow"></div>
+        <div class="content">
+          <div class="icon-wrapper"><i class="fa-solid fa-pen-nib"></i></div>
+          <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem; font-weight: 800;">Claude</h3>
+          <p style="color: var(--text-muted); line-height: 1.6;">Highlighted for having "better coding" and nuanced "better writing" capabilities. Features extensive tool integrations (plugins) for Notion, Figma, Slack, and HubSpot.</p>
+        </div>
+      </div>
+      
+      <div class="ecosystem-card eco-gemini">
+        <div class="bg-glow"></div>
+        <div class="content">
+          <div class="icon-wrapper"><i class="fa-solid fa-bolt"></i></div>
+          <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem; font-weight: 800;">Gemini</h3>
+          <p style="color: var(--text-muted); line-height: 1.6;">Noted for being "incredibly fast" and natively capable of ingesting video. It boasts the best search and app integrations (Workspace), along with seamless image generation.</p>
+        </div>
+      </div>
+      
+      <div class="ecosystem-card eco-grok">
+        <div class="bg-glow"></div>
+        <div class="content">
+          <div class="icon-wrapper"><i class="fa-solid fa-cloud"></i></div>
+          <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem; font-weight: 800;">Grok</h3>
+          <p style="color: var(--text-muted); line-height: 1.6;">Irreverent and distinguished by its real-time "X search" (formerly Twitter), natively integrating up-to-the-second events with its own image and voice generation models.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title fade-in-section">Specialized Model Categories</h2>
+    <p class="subtitle fade-in-section">Purpose-built AI models for specific domains and modalities.</p>
+    
+    <div class="grid-3 fade-in-section" style="margin-bottom: 4rem;">
+      <div class="spec-card">
+        <div class="spec-icon" style="color: #6366f1;"><i class="fa-solid fa-code-branch"></i></div>
+        <h3 class="spec-title">Open Source Models</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.6;">The decentralized foundation of the AI revolution and edge computing.</p>
+        <div class="tag-cloud">
+          <span class="tech-tag tag-primary">Llama series</span>
+          <span class="tech-tag tag-primary">DeepSeek</span>
+          <span class="tech-tag tag-primary">Qwen</span>
+          <span class="tech-tag tag-primary">Gemma</span>
+        </div>
+      </div>
+      
+      <div class="spec-card">
+        <div class="spec-icon" style="color: #ec4899;"><i class="fa-regular fa-image"></i></div>
+        <h3 class="spec-title">Image Generation</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.6;">Creating photorealistic art, designs, and visual concepts from pure noise.</p>
+        <div class="tag-cloud">
+          <span class="tech-tag tag-secondary">Midjourney</span>
+          <span class="tech-tag tag-secondary">DALL-E</span>
+          <span class="tech-tag tag-secondary">Flux</span>
+          <span class="tech-tag tag-secondary">Ideogram</span>
+        </div>
+      </div>
+      
+      <div class="spec-card">
+        <div class="spec-icon" style="color: #10b981;"><i class="fa-solid fa-video"></i></div>
+        <h3 class="spec-title">Video Generation</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.6;">Simulating physics and continuity to construct moving realities.</p>
+        <div class="tag-cloud">
+          <span class="tech-tag tag-accent">Sora 2</span>
+          <span class="tech-tag tag-accent">Veo 3</span>
+          <span class="tech-tag tag-accent">Gen-4</span>
+          <span class="tech-tag tag-accent">Kling</span>
+        </div>
+      </div>
+      
+      <div class="spec-card">
+        <div class="spec-icon" style="color: #f59e0b;"><i class="fa-solid fa-earth-americas"></i></div>
+        <h3 class="spec-title">World Models</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.6;">Designed for complex physical simulations, autonomous motion or navigation.</p>
+        <div class="tag-cloud">
+          <span class="tech-tag tag-warning">Genie 2</span>
+          <span class="tech-tag tag-warning">Marble</span>
+          <span class="tech-tag tag-warning">Tesla FSD</span>
+          <span class="tech-tag tag-warning">Cosmos</span>
+        </div>
+      </div>
+      
+      <div class="spec-card">
+        <div class="spec-icon" style="color: #8b5cf6;"><i class="fa-solid fa-laptop-code"></i></div>
+        <h3 class="spec-title">Coding Agents</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.6;">Autonomous AI developers that plan, debug, and execute code changes.</p>
+        <div class="tag-cloud">
+          <span class="tech-tag tag-primary">Cursor</span>
+          <span class="tech-tag tag-primary">Claude Code</span>
+          <span class="tech-tag tag-primary">Devin</span>
+          <span class="tech-tag tag-primary">Factory</span>
+        </div>
+      </div>
+      
+      <div class="spec-card">
+        <div class="spec-icon" style="color: #14b8a6;"><i class="fa-solid fa-music"></i></div>
+        <h3 class="spec-title">Audio & Music</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.6;">Conversational real-time voice, emotional speech cloning, and music generation.</p>
+        <div class="tag-cloud">
+          <span class="tech-tag tag-secondary">ElevenLabs</span>
+          <span class="tech-tag tag-secondary">Voice Mode</span>
+          <span class="tech-tag tag-secondary">Suno</span>
+          <span class="tech-tag tag-secondary">Udio</span>
+        </div>
+      </div>
+    </div>
+
     <h2 class="section-title fade-in-section">How Generating Actually Works</h2>
     <p class="subtitle fade-in-section">Inside the Neural Network Pipeline</p>
 
